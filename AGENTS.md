@@ -28,3 +28,5 @@ sudo docker build --build-arg NEXT_PUBLIC_DEFAULT_LOCALE=zh --build-arg GIT_COMM
 3. 重新构建、部署，推到 `origin zh`。
 
 能回馈上游的翻译，先问用户再给 bulwarkmail/webmail 提 PR。
+
+这一百多条已经提交上游：bulwarkmail/webmail#2088（分支 `i18n/zh-fill-missing`，基于上游 main；“Spam Siege”是游戏名，上游 PR 里按其他语言保留英文）。合并后，下次 rebase 到新 tag 时 `common.json` 里这些行会和上游一致，冲突取上游即可。
