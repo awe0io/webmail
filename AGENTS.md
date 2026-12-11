@@ -8,7 +8,7 @@ Fork 自 [bulwarkmail/webmail](https://github.com/bulwarkmail/webmail)，给 mai
   - `locales/zh/common.json` 补上了上游中文包里还是英文的一百多条（账户列表备份、推送、日期格式、联系人详情等）。上游用「账户」「您」，补的时候跟着用。
   - `i18n/routing.ts`：设了默认语言就不按浏览器语言切换（见下）。
   - 这份 `AGENTS.md`。
-- 镜像构建时加 `--build-arg NEXT_PUBLIC_DEFAULT_LOCALE=zh`。上游只在浏览器语言不受支持时才用这个默认值，英文浏览器照样是英文；`i18n/routing.ts` 里加了 `localeDetection: !envDefaultLocale`，设了默认语言就不看浏览器的 Accept-Language，英文浏览器也先显示中文。用户在设置里自己选过语言的（`NEXT_LOCALE` cookie），按用户的来。
+- 镜像构建时加 `--build-arg NEXT_PUBLIC_DEFAULT_LOCALE=zh`。上游只在浏览器语言不受支持时才用这个默认值，英文浏览器照样是英文；`i18n/routing.ts` 里加了 `localeDetection: !envDefaultLocale`，设了默认语言，服务器端就不看浏览器的 Accept-Language 和 `NEXT_LOCALE` cookie，一律先出中文，英文浏览器也是。用户在设置里自己选过语言的，选择存在浏览器里，页面加载后照样切过去。
 
 ## 构建和部署
 
@@ -19,7 +19,7 @@ cd ~/github.com/awe0io/webmail && git switch zh
 sudo docker build --build-arg NEXT_PUBLIC_DEFAULT_LOCALE=zh --build-arg GIT_COMMIT=$(git rev-parse --short HEAD) -t awe0io/bulwark-zh:1.22.2 .
 ```
 
-`/opt/mail/docker-compose.yml` 里 `bulwark` 服务的 `image` 指向 `awe0io/bulwark-zh:<版本>`，然后 `cd /opt/mail && sudo docker compose up -d bulwark`。改回官方版就把 image 换回 `ghcr.io/bulwarkmail/webmail:<版本>`。
+`/opt/mail/docker-compose.yml` 里 `bulwark` 服务的 `image` 指向 `awe0io/bulwark-zh:<版本>`（镜像只在这台服务器本地，没推到镜像仓库），然后 `cd /opt/mail && sudo docker compose up -d bulwark`。改回官方版就把 image 换回 `ghcr.io/bulwarkmail/webmail:<版本>`。
 
 ## 升级上游
 

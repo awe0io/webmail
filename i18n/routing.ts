@@ -40,8 +40,9 @@ export const routing = defineRouting({
   defaultLocale: resolvedDefaultLocale,
   localePrefix,
   // awe0io/webmail (zh): a default locale set at build time wins over the
-  // browser's Accept-Language, so an English browser still gets Chinese.
-  // A language picked in Settings (the NEXT_LOCALE cookie) still wins.
+  // browser's Accept-Language (and the NEXT_LOCALE cookie), so an English
+  // browser still gets Chinese. A language picked in Settings is kept in the
+  // browser and still wins once the page loads.
   localeDetection: !envDefaultLocale
 });
 
