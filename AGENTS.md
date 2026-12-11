@@ -4,10 +4,11 @@ Fork 自 [bulwarkmail/webmail](https://github.com/bulwarkmail/webmail)，给 mai
 
 ## 改了什么
 
-- `zh` 分支从上游的发布 tag 拉出来（现在是 `1.22.2`），只多两样：
+- `zh` 分支从上游的发布 tag 拉出来（现在是 `1.22.2`），只多三样：
   - `locales/zh/common.json` 补上了上游中文包里还是英文的一百多条（账户列表备份、推送、日期格式、联系人详情等）。上游用「账户」「您」，补的时候跟着用。
+  - `i18n/routing.ts`：设了默认语言就不按浏览器语言切换（见下）。
   - 这份 `AGENTS.md`。
-- 镜像构建时加 `--build-arg NEXT_PUBLIC_DEFAULT_LOCALE=zh`：浏览器语言是英文或者不支持的语言时也显示中文。用户在设置里自己选过语言的，按用户的来。
+- 镜像构建时加 `--build-arg NEXT_PUBLIC_DEFAULT_LOCALE=zh`。上游只在浏览器语言不受支持时才用这个默认值，英文浏览器照样是英文；`i18n/routing.ts` 里加了 `localeDetection: !envDefaultLocale`，设了默认语言就不看浏览器的 Accept-Language，英文浏览器也先显示中文。用户在设置里自己选过语言的（`NEXT_LOCALE` cookie），按用户的来。
 
 ## 构建和部署
 
